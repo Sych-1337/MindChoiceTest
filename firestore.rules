@@ -1,0 +1,77 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isSupportedPlatform(platform) {
+      return platform in ['android', 'ios', 'web'];
+    }
+
+    function isValidRecoveryCode(code) {
+      return code.matches('^[A-Z2-9]{6}$');
+    }
+
+    match /recovery_codes/{code} {
+      allow get: if isSignedIn() && isValidRecoveryCode(code);
+      allow create: if isSignedIn()
+        && isValidRecoveryCode(code)
+        && request.resource.data.authUid == request.auth.uid
+        && (!('platform' in request.resource.data)
+            || isSupportedPlatform(request.resource.data.platform))
+        && !exists(/databases/$(database)/documents/recovery_codes/$(code));
+      allow update, delete: if false;
+    }
+
+    // Platform-independent user data (canonical)
+    match /users/{userId} {
+      allow read, create, update: if isOwner(userId);
+      allow delete: if false;
+
+      match /heroines/{heroineId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+
+      match /media/{mediaId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+
+      match /story_sessions/{sessionId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+
+      match /story_choices/{choiceId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+
+      match /reflections/{reflectionId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+
+      match /coaching_chats/{chatId} {
+        allow read, create, update, delete: if isOwner(userId);
+
+        match /messages/{messageId} {
+          allow read, create, update, delete: if isOwner(userId);
+        }
+      }
+    }
+
+    // Legacy platform paths — read-only for client migration
+    match /platforms/{platform}/users/{userId} {
+      allow read: if isOwner(userId) && isSupportedPlatform(platform);
+      allow create, update, delete: if false;
+
+      match /{document=**} {
+        allow read: if isOwner(userId) && isSupportedPlatform(platform);
+        allow write: if false;
+      }
+    }
+  }
+}

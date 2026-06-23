@@ -1,0 +1,51 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ]
+    }
+  ],
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "mindchoicesai",
+          "appId": "1:1095533452979:android:586e73664c59544a909ac6",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "mindchoicesai",
+          "appId": "1:1095533452979:ios:7547fe4397167cdd909ac6",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "mindchoicesai",
+          "configurations": {
+            "android": "1:1095533452979:android:586e73664c59544a909ac6",
+            "ios": "1:1095533452979:ios:7547fe4397167cdd909ac6",
+            "web": "1:1095533452979:web:d698d1b82395cf95909ac6"
+          }
+        }
+      }
+    }
+  }
+}

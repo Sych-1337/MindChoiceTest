@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1095533452979",
+    "project_id": "mindchoicesai",
+    "storage_bucket": "mindchoicesai.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1095533452979:android:586e73664c59544a909ac6",
+        "android_client_info": {
+          "package_name": "com.sychtest.mindchoices"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCyyMIKW53Z8YVUiWt5gDW-YjVbPYICd60"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
